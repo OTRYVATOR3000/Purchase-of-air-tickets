@@ -14,5 +14,5 @@
 вообще имеется и какая дальность их полёта и вместимость (по вместимости и количестве купленных мест можем понять,
 когда стоит закыть рейс для продажи).
 
-
+![Физ модель](https://gitlab.atp-fivt.org/db2025s/volkovle-project/-/raw/main/docs/physical-model.png?ref_type=heads&inline=false)
 
