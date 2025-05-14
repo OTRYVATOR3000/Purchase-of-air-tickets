@@ -24,7 +24,8 @@ SELECT * from Orders_with_no_website;
    больше ему ничего знать не нужно. Отсортируем по времени конца продаж и количеству проданных билетов. */
 
 CREATE VIEW Flights_for_marketer AS
-SELECT flight_id, dep_airport_id, arriv_airport_id, end_of_sales_time, (SELECT COUNT(*) FROM AIR_TICKETS.Orders o WHERE l.flight_id = o.flight_id) AS tickets_sold
+SELECT flight_id, dep_airport_id, arriv_airport_id, end_of_sales_time, (SELECT COUNT(*) FROM AIR_TICKETS.Orders o
+       WHERE l.flight_id = o.flight_id) AS tickets_sold
 FROM List_of_flights l
 WHERE on_sale = TRUE
 ORDER BY end_of_sales_time ASC, tickets_sold ASC;
