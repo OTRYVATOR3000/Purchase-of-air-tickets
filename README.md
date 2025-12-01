@@ -1,18 +1,11 @@
-Проект "Покупка авиабилетов"
+The "Purchase of air tickets" project
 
 
-О проекте:
+About the Project:
 
-Цель проекта заключается в моделировании процесса покупки авиабилетов у некоторой авиакомпании. Имеется список
-клиентов, которые их покупают, список билетов, которые они купили (таблица "Orders"), а также список авиарейсов.
-Рейсы могут быть уже устаревшие, для этого существует специальный столбец ("on_sale"), показывающий
-актуальность рейса. Будет введена специальная переменная "время", моделирующая время при каком-то запросе
-("время" будет изменяться от запроса к запросу).
+The goal of the project is to model the process of purchasing airline tickets from a specific airline. There is a list of customers who purchase airline tickets, a list of the tickets they purchased (the "Orders" table), and a list of flights.
 
-Также в проект включены таблицы с дополнительной информацией: список аэропортов, самолётов и моделей самолетов. Так 
-как мы всё же моделируем процесс, то полезно было бы знать, сколько самолетов вмещает аэропорт, сколько самолетов
-вообще имеется и какая дальность их полёта и вместимость (по вместимости и количестве купленных мест можем понять,
-когда стоит закыть рейс для продажи).
+Flights may be out of date; for this purpose, a special column ("on_sale") is provided, indicating
+whether a flight is valid. A special variable, "time," will be introduced to model the time for a given request (the "time" will vary from request to request).
 
-![Физ модель](https://gitlab.atp-fivt.org/db2025s/volkovle-project/-/raw/main/docs/physical-model.png?ref_type=heads&inline=false)
-
+The project also includes tables with additional information: a list of airports, aircraft, and aircraft models. Since we are modeling a process, it would be useful to know how many airplanes an airport can accommodate, how many aircraft there are, their flight ranges, and their seating capacity (based on the capacity and number of purchased seats, we can determine when to close a flight for sale).

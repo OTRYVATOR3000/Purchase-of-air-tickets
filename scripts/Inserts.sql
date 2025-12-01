@@ -131,7 +131,8 @@ VALUES
 (5080, 23, 116, '2025-02-16 18:15:45', 'aviasales.ru');
 
 
-INSERT INTO List_of_flights (flight_id, dep_airport_id, arriv_airport_id, dep_time, arriv_time, plane_id, end_of_sales_time, purchased_seats, on_sale)
+INSERT INTO List_of_flights (flight_id, dep_airport_id, arriv_airport_id, dep_time, arriv_time,
+plane_id, end_of_sales_time, purchased_seats, on_sale)
 VALUES
 (402, 8945, 9078, '2025-03-01 08:00:00', '2025-03-01 09:30:00', 17, '2025-02-28 12:00:00', 50, TRUE),
 (123, 6679, 8755, '2025-03-01 12:00:00', '2025-03-01 18:00:00', 6, '2025-02-28 16:00:00', 120, TRUE),

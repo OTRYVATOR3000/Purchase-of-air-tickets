@@ -1,8 +1,8 @@
-/* Напишем триггер, который будет заносить рейсы, помеченные как FALSE (время покупки билетов закончилось),
-   в таблицу скоро вылетающих рейсов */
+/* A trigger that will add flights marked as FALSE (ticket purchase time expired) to the table 
+   of upcoming flights. */
 
 CREATE TABLE AIR_TICKETS.Departure_soon (
-    flight_id INTEGER,
+    flight_id INTEGER UNIQUE,
     dep_airport_id INTEGER,
     arriv_airport_id INTEGER,
     dep_time TIMESTAMP,
@@ -11,7 +11,7 @@ CREATE TABLE AIR_TICKETS.Departure_soon (
     purchased_seats INTEGER
 );
 
-CREATE FUNCTION Filling_dep_soon() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION Filling_dep_soon() RETURNS TRIGGER AS $$
 BEGIN
     INSERT INTO Departure_soon (flight_id,
                                 dep_airport_id,
@@ -26,7 +26,8 @@ BEGIN
             NEW.dep_time,
             NEW.arriv_time,
             NEW.plane_id,
-            NEW.purchased_seats);
+            NEW.purchased_seats)
+    ON CONFLICT (flight_id) DO NOTHING;
     RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
@@ -61,8 +62,9 @@ SELECT * FROM AIR_TICKETS.Departure_soon;
 */
 
 
-/* Авиакомпания обновила свои правила, и теперь каждый, кто купил билет не с сайта авиакомпании nebex.ru,
-   лишается участия в программе BONUS. Напишем соответствующий триггер.
+/* The airline has updated its rules, and now anyone who purchased a ticket outside
+   of the airline's website, nebex.ru, will lose their participation in the BONUS program.
+   We'll write a corresponding trigger.
 */
 
 CREATE OR REPLACE FUNCTION Kick_from_bonus() RETURNS TRIGGER AS $$
@@ -119,9 +121,9 @@ SELECT * FROM AIR_TICKETS.Clients;
 */
 
 
-/* Добавим триггер, который при добавлении модели самолета в таблицу Aircraft_models
-   также добавляет соответствующий самолет в таблицу Airplanes со значениями NULL
-   во времени начала и конца эксплуатации.
+/* A trigger that, when an aircraft model is added to the Aircraft_models table,
+   also adds the corresponding aircraft to the Airplanes table with NULL values
+   ​​at the start and end times.
 */
 
 CREATE OR REPLACE FUNCTION Upd_Airplanes() RETURNS TRIGGER AS $$

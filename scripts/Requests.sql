@@ -1,6 +1,6 @@
 SET my.time_now = '2025-02-26 10:00:00';
 
--- Ищем, кто из клиентов участвует в программе bonus
+-- We are look for which clients participate in the bonus program
 SELECT name || ' ' || surname AS from_bonus_prg
 FROM AIR_TICKETS.Clients
 WHERE bonus_prg = TRUE;
@@ -16,7 +16,7 @@ WHERE bonus_prg = TRUE;
 (5 rows)
 */
 
--- Составляем таблицу людей, в какое время они летали. Сортируем по имени и времени вылета
+-- We make a table of people, at what time they flew. Sort by name and departure time
 CREATE TABLE Passengers AS
 SELECT cli_name.name AS name, cli_name.surname AS surname,
        fli_time.dep_time AS dep_time,
@@ -27,7 +27,7 @@ JOIN (SELECT flight_id, dep_time, arriv_time FROM AIR_TICKETS.List_of_flights) A
 
 ORDER BY name, dep_time;
 
--- Выведем полученную таблицу
+-- Output of the resulting table
 SELECT *
 FROM Passengers;
 
@@ -148,7 +148,7 @@ WHERE name LIKE '%Импостер%';
 (1 row)
 */
 
--- Для каждого пассажира узнаем, сколько раз он летал.
+-- For each passenger, we will find out how many times he flew.
 CREATE TABLE cli_flying AS
 WITH cli_fly AS (
 SELECT DISTINCT ON (client_id) client_id, COUNT(client_id) AS flying
@@ -194,7 +194,7 @@ FROM cli_flying;
 (25 rows)
 */
 
--- Составим рейтинг
+-- Let's make a rating
 
 SELECT name, surname, flying, rank() OVER (ORDER BY flying DESC) AS rank
 FROM cli_flying
@@ -231,12 +231,11 @@ ORDER BY rank, name;
 (25 rows)
 */
 
--- Получим список стран, самолетов которых имеется в количестве больше, чем три
+-- We will get a list of countries with more than three aircraft.
 
 SELECT DISTINCT ON (country_of_origin) country_of_origin AS country
 FROM AIR_TICKETS.Aircraft_models
 JOIN AIR_TICKETS.Airplanes ON AIR_TICKETS.Airplanes.model_name = AIR_TICKETS.Aircraft_models.model_name
-WHERE NOT (AIR_TICKETS.Aircraft_models.country_of_origin LIKE 'Russia')
 GROUP BY country_of_origin
 HAVING COUNT(plane_id) > 3;
 
@@ -249,7 +248,7 @@ HAVING COUNT(plane_id) > 3;
 (3 rows)
 */
 
--- Получим самолет с самой большой дальностью полета
+-- Getting the aircraft with the longest flight range
 
 SELECT *
 FROM AIR_TICKETS.Aircraft_models
@@ -264,19 +263,55 @@ LIMIT 1;
 
 SET my.time_now = '2025-03-03 10:00:00';
 
--- Обновим список рейсов
+-- Updating the flight list
 UPDATE AIR_TICKETS.List_of_flights
 SET on_sale = FALSE
 WHERE end_of_sales_time < current_setting('my.time_now')::TIMESTAMP;
 
--- Получим новый список
+-- Getting a new list
 SELECT *
 FROM AIR_TICKETS.List_of_flights;
 
--- Получим список пользователей, которые при заказе пользовались сайтом авиакомпании nebex.ru
+/*
+ flight_id | dep_airport_id | arriv_airport_id |      dep_time       |     arriv_time      | plane_id |  end_of_sales_time  | purchased_seats | on_sale
+-----------+----------------+------------------+---------------------+---------------------+----------+---------------------+-----------------+---------
+       428 |           4239 |             5809 | 2025-03-04 17:00:00 | 2025-03-04 19:00:00 |       10 | 2025-03-03 21:00:00 |              45 | t
+       153 |           9645 |             8945 | 2025-03-04 23:00:00 | 2025-03-05 01:00:00 |       13 | 2025-03-04 03:00:00 |              70 | t
+         7 |           9078 |             6679 | 2025-03-05 09:00:00 | 2025-03-05 19:00:00 |       22 | 2025-03-04 13:00:00 |             130 | t
+       106 |           8755 |             2555 | 2025-03-05 15:00:00 | 2025-03-05 17:00:00 |        1 | 2025-03-04 19:00:00 |              55 | t
+       283 |           7645 |             7660 | 2025-03-06 08:00:00 | 2025-03-06 10:00:00 |        3 | 2025-03-05 12:00:00 |              85 | t
+       576 |           9961 |             9396 | 2025-03-06 14:00:00 | 2025-03-06 16:00:00 |       11 | 2025-03-05 18:00:00 |              40 | t
+       114 |           9158 |             7668 | 2025-03-06 20:00:00 | 2025-03-06 22:00:00 |        5 | 2025-03-06 00:00:00 |              65 | t
+       688 |           9830 |             6114 | 2025-03-07 07:00:00 | 2025-03-07 18:00:00 |       24 | 2025-03-06 11:00:00 |             140 | t
+        17 |           8494 |             4928 | 2025-03-07 13:00:00 | 2025-03-07 15:00:00 |       21 | 2025-03-06 17:00:00 |              95 | t
+       462 |           4204 |             1292 | 2025-03-07 19:00:00 | 2025-03-07 21:00:00 |       20 | 2025-03-06 23:00:00 |             115 | t
+       686 |           7159 |             9659 | 2025-03-08 08:00:00 | 2025-03-08 10:00:00 |       17 | 2025-03-07 12:00:00 |              75 | t
+       743 |           8912 |             9749 | 2025-03-08 15:00:00 | 2025-03-08 17:00:00 |       13 | 2025-03-07 19:00:00 |             105 | t
+       665 |           3913 |             4239 | 2025-03-08 21:00:00 | 2025-03-08 23:00:00 |       18 | 2025-03-08 01:00:00 |              60 | t
+       758 |           5809 |             9645 | 2025-03-09 09:00:00 | 2025-03-09 11:00:00 |       11 | 2025-03-08 13:00:00 |              80 | t
+       143 |           8945 |             9078 | 2025-03-09 16:00:00 | 2025-03-09 17:30:00 |        1 | 2025-03-08 20:00:00 |              40 | t
+         8 |           6679 |             8755 | 2025-03-10 11:00:00 | 2025-03-10 17:00:00 |        6 | 2025-03-09 15:00:00 |             115 | t
+       116 |           2555 |             7645 | 2025-03-10 14:00:00 | 2025-03-10 17:00:00 |        2 | 2025-03-09 18:00:00 |              70 | t
+       419 |           7660 |             9961 | 2025-03-10 18:00:00 | 2025-03-11 03:00:00 |        8 | 2025-03-09 22:00:00 |             145 | t
+       444 |           9396 |             9158 | 2025-03-10 20:00:00 | 2025-03-10 22:00:00 |       10 | 2025-03-10 00:00:00 |              25 | t
+       402 |           8945 |             9078 | 2025-03-01 08:00:00 | 2025-03-01 09:30:00 |       17 | 2025-02-28 12:00:00 |              50 | f
+       123 |           6679 |             8755 | 2025-03-01 12:00:00 | 2025-03-01 18:00:00 |        6 | 2025-02-28 16:00:00 |             120 | f
+       963 |           2555 |             7645 | 2025-03-01 15:00:00 | 2025-03-01 18:00:00 |       18 | 2025-02-28 19:00:00 |              80 | f
+       633 |           7660 |             9961 | 2025-03-01 19:00:00 | 2025-03-02 04:00:00 |       14 | 2025-02-28 23:00:00 |             150 | f
+       585 |           9396 |             9158 | 2025-03-02 07:00:00 | 2025-03-02 09:00:00 |       10 | 2025-03-01 11:00:00 |              30 | f
+       587 |           7668 |             9830 | 2025-03-02 14:00:00 | 2025-03-03 00:00:00 |        9 | 2025-03-01 18:00:00 |             100 | f
+       238 |           6114 |             8494 | 2025-03-02 18:00:00 | 2025-03-03 06:00:00 |        8 | 2025-03-01 22:00:00 |              75 | f
+       883 |           4928 |             4204 | 2025-03-03 09:00:00 | 2025-03-04 01:00:00 |       22 | 2025-03-02 13:00:00 |             180 | f
+       959 |           1292 |             7159 | 2025-03-03 16:00:00 | 2025-03-03 19:00:00 |        1 | 2025-03-02 20:00:00 |              60 | f
+       918 |           9659 |             8912 | 2025-03-03 22:00:00 | 2025-03-04 04:00:00 |       15 | 2025-03-03 02:00:00 |              90 | f
+       655 |           9749 |             3913 | 2025-03-04 10:00:00 | 2025-03-04 16:00:00 |        6 | 2025-03-03 14:00:00 |             110 | f
+*/
+
+-- Obtaining a list of users who used the airline's website nebex.ru when ordering
 SELECT name, surname
 FROM AIR_TICKETS.Clients
-JOIN (SELECT DISTINCT ON (client_id) * FROM AIR_TICKETS.Orders WHERE website LIKE 'nebex.ru' ) AS Orders ON AIR_TICKETS.Clients.client_id = Orders.client_id;
+JOIN (SELECT DISTINCT ON (client_id) * FROM AIR_TICKETS.Orders WHERE website LIKE 'nebex.ru' ) AS Orders ON
+      AIR_TICKETS.Clients.client_id = Orders.client_id;
 
 /*    name    |  surname
 -----------+------------

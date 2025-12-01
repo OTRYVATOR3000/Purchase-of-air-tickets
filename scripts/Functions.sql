@@ -1,4 +1,4 @@
--- Напишем функцию, которая будет вычислять нам время полета.
+-- The function that will calculate the flight time
 
 CREATE FUNCTION delta(TIMESTAMP, TIMESTAMP) RETURNS TABLE(flight_time INTERVAL) AS $$
     SELECT $1 - $2
@@ -43,7 +43,7 @@ FROM List_of_flights;
 */
 
 
--- Напишем функцию, которая вернет сайт, с которого чаще всего заказываются билеты
+-- A function that returns the website from which tickets are most often ordered.
 
 CREATE OR REPLACE FUNCTION frequent() RETURNS TEXT AS $$
     SELECT website
@@ -65,8 +65,8 @@ select frequent();
 
 
 
-/* Далее напишем процедуру, которая автоматически проставляет статусы (продается/не продается) у рейсов
-   в зависимости от времени (то есть прошло ли время конца продажи или нет)*/
+/* A procedure that automatically assigns statuses (for sale/not for sale) to flights
+depending on the time (that is, whether the end time of the sale has passed or not)*/
 
 CREATE PROCEDURE On_sale_actual(now_date TIMESTAMP) AS $$
     UPDATE List_of_flights

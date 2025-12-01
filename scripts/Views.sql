@@ -1,5 +1,5 @@
-/* Допустим, оператору надо получить информацию об уже заказанных билетах на рейс 444,
-   но его не должно интересовать, с каких сайтов были заказаны билеты */
+/* Let's say the operator needs to get information about tickets already ordered
+   for flight 444, but he should not be interested in which sites the tickets were ordered from. */
 
 CREATE VIEW Orders_with_no_website AS
 SELECT order_id, client_id, flight_id, time
@@ -19,9 +19,15 @@ SELECT * from Orders_with_no_website;
 */
 
 
-/* Маркетологу надо оценить, на какие рейсы еще доступна продажа билетов, чтобы их порекламировать.
-   Для этого ему нужно знать, когда конец продаж, откуда и куда вылетает самолет и сколько мест куплено,
-   больше ему ничего знать не нужно. Отсортируем по времени конца продаж и количеству проданных билетов. */
+/*
+   A marketer needs to assess which flights are still available for sale in order to promote them.
+
+   To do this, he need to know when the sales end, the departure and arrival times
+   of the flights, and how many seats have been purchased.
+
+   He doesn't need to know anything else. Let's sort by the end of sales time
+   and the number of tickets sold.
+*/
 
 CREATE VIEW Flights_for_marketer AS
 SELECT flight_id, dep_airport_id, arriv_airport_id, end_of_sales_time, (SELECT COUNT(*) FROM AIR_TICKETS.Orders o
