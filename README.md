@@ -1,4 +1,4 @@
-#The "Purchase of air tickets" project
+# The "Purchase of air tickets" project
 
 
 About the Project:
